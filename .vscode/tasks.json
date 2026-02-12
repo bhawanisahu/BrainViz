@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Backend (uvicorn)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "cd backend; if (!(Test-Path .venv)) { python -m venv .venv }; . .venv/Scripts/Activate.ps1; if (!(Test-Path .env)) { \"STORAGE_ROOT=E:\\gowri-storage\" | Out-File -FilePath .env -Encoding ascii -Force }; python -m pip install -r requirements.txt; python run_server.py"
+      ],
+      "isBackground": true,
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "Run Frontend (vite)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "cd frontend; if (!(Test-Path node_modules)) { npm install }; npm run dev"
+      ],
+      "isBackground": true,
+      "problemMatcher": "$tsc"
+    }
+  ]
+}
